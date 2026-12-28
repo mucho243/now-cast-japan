@@ -1,0 +1,17 @@
+name: お便り・取り上げてほしい記事
+description: Now Cast Japan へのお便り・質問・ServiceNow Community の注目記事リクエストを送れます。
+title: "[お便り] "
+labels: ["listener-mail"]
+body:
+  - type: input
+    id: nickname
+    attributes:
+      label: ラジオネーム（任意）
+      placeholder: 例：Flow-fi大好きエンジニア
+  - type: textarea
+    id: message
+    attributes:
+      label: お便り・質問・リクエスト内容
+      placeholder: 取り上げてほしい ServiceNow Community 記事の URL や、番組の感想などをご記入ください！
+    validations:
+      required: true

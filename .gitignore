@@ -1,0 +1,13 @@
+# Large raw audio intermediates
+episodes/*/output*/segments/
+episodes/*/output*/*.wav
+dist/_*.jpg
+__pycache__/
+*.pyc
+.DS_Store
+
+# Prototype / test artifacts
+assets/voices/
+episodes/*/output/
+episodes/*/output_v*/
+episodes/*/output_test/

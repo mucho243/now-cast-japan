@@ -1,0 +1,32 @@
+[
+  {
+    "id": "spotify",
+    "name": "Spotify",
+    "url": "https://open.spotify.com/show/4bvBxUAZ9dJ2hLNbNgkwzj",
+    "status": "live"
+  },
+  {
+    "id": "apple",
+    "name": "Apple Podcasts",
+    "url": "https://podcasts.apple.com/us/podcast/now-cast-japan/id6853078547",
+    "status": "live"
+  },
+  {
+    "id": "youtube",
+    "name": "YouTube",
+    "url": "https://www.youtube.com/playlist?list=PLM2heztmc3zg",
+    "status": "live"
+  },
+  {
+    "id": "amazon",
+    "name": "Amazon Music",
+    "url": "https://music.amazon.co.jp/podcasts/880559f7-1719-4207-ac28-f5539e6fd875/now-cast-japan",
+    "status": "live"
+  },
+  {
+    "id": "rss",
+    "name": "RSS フィード",
+    "url": "https://mucho243.github.io/now-cast-japan/feed.xml",
+    "status": "live"
+  }
+]

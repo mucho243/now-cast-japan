@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Now Cast Japan</title>
+    <link>https://mucho243.github.io/now-cast-japan</link>
+    <atom:link href="https://mucho243.github.io/now-cast-japan/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>ja</language>
+    <copyright>© 2026 Now Cast Japan</copyright>
+    <description>ServiceNow Communityの最新情報・AI/開発者Tips・過去の人気投稿を、毎週月曜日 朝7:00（約8〜10分）に日本語ラジオ（ミナ＆ケンの掛け合い）でお届けします。2026年12月の第0回・開局前特番を経て、2027年1月4日（月）朝7時より本格開局！</description>
+    <itunes:author>Now Cast Japan</itunes:author>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <itunes:image href="https://mucho243.github.io/now-cast-japan/assets/cover.jpg"/>
+    <itunes:category text="Technology">
+      <itunes:category text="Tech News"/>
+    </itunes:category>
+    <itunes:owner>
+      <itunes:name>Now Cast Japan</itunes:name>
+      <itunes:email>contact@example.com</itunes:email>
+    </itunes:owner>
+    <item>
+      <title>第0回（開局前特番・2026年末スペシャル）：番組紹介と2026年人気トピック総ざらい！</title>
+      <itunes:episodeType>bonus</itunes:episodeType>
+      <itunes:subtitle>本格開局は2027年1月4日（月）朝7時スタート！登録先・コーナー紹介・お便り募集のご案内</itunes:subtitle>
+      <itunes:author>Now Cast Japan</itunes:author>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>06:25</itunes:duration>
+      <pubDate>Mon, 28 Dec 2026 19:00:00 +0900</pubDate>
+      <guid isPermaLink="false">now-cast-japan-ep00</guid>
+      <description>&lt;p&gt;ServiceNow Communityの最新情報を日本語で届ける「Now Cast Japan」の開局前特番・2026年末スペシャル！毎週どんなコーナーでどんな情報を届けるのか、2026年全体を通して人気だった投稿（Builder Recap 2026、AI in ServiceNow Complete Guide、パフォーマンス・ITSM基盤ベストプラクティス、now[dev]26など）を交えてご紹介します。本格開局の第1回は2027年1月4日（月）朝7時スタート！ぜひフォロー＆お便りをお待ちしています！ #NowCastJP&lt;/p&gt;&lt;p&gt;&lt;strong&gt;お便り・リクエスト&lt;/strong&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://x.com/intent/tweet?hashtags=NowCastJP&amp;amp;text=%E3%80%90Now%20Cast%20Japan%E3%81%B8%E3%81%AE%E3%81%8A%E4%BE%BF%E3%82%8A%E3%80%91%0A&quot;&gt;X で #NowCastJP をつけて送る&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://github.com/mucho243/now-cast-japan/issues/new?template=listener_mail.yml&quot;&gt;お便りフォーム（GitHub Issues）&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://mucho243.github.io/now-cast-japan&quot;&gt;番組ポータル&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;&lt;strong&gt;参照リンク&lt;/strong&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://www.servicenow.com/community/developer-advocate-blog/builder-recap-2026-and-servicenow-community-wrapped-your-year-of/ba-p/3630582&quot;&gt;Builder Recap 2026 and ServiceNow Community Wrapped&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://www.servicenow.com/community/servicenow-impact-blog/servicenow-impact-what-s-new-in-the-q4-2026-releases/ba-p/3608755&quot;&gt;ServiceNow Impact: What&amp;#x27;s New in the Q4 2026 Releases&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://www.servicenow.com/community/enterprise-architecture-forum/ai-in-servicenow-the-complete-guide-2026/m-p/3611990&quot;&gt;AI in ServiceNow: The Complete Guide (2026)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://www.servicenow.com/community/developer-articles/performance-best-practice-for-efficient-queries-top-10-practices/ta-p/2306409&quot;&gt;Performance Best Practice for Efficient Queries - Top 10 Practices&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://www.servicenow.com/community/itsm-articles/servicenow-itsm-best-practices-building-the-right-foundations/ta-p/3484196&quot;&gt;ServiceNow ITSM Best Practices: Building the Right Foundations&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://www.servicenow.com/community/itsm-forum/exploring-servicenow-flow-designer-best-practices-amp-insights/td-p/3319176&quot;&gt;Exploring ServiceNow Flow Designer: Best Practices &amp;amp; Insights&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://www.servicenow.com/community/now-dev-blog/the-servicenow-developer-roadmap-top-announcements-from-now-dev/ba-p/3617213&quot;&gt;The ServiceNow Developer Roadmap: Top Announcements from now[dev]26&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</description>
+      <itunes:summary>ServiceNow Communityの最新情報を日本語で届ける「Now Cast Japan」の開局前特番・2026年末スペシャル！毎週どんなコーナーでどんな情報を届けるのか、2026年全体を通して人気だった投稿（Builder Recap 2026、AI in ServiceNow Complete Guide、パフォーマンス・ITSM基盤ベストプラクティス、now[dev]26など）を交えてご紹介します。本格開局の第1回は2027年1月4日（月）朝7時スタート！ぜひフォロー＆お便りをお待ちしています！ #NowCastJP
+
+▼ お便り・リクエスト
+Xで #NowCastJP をつけて送る: https://x.com/intent/tweet?hashtags=NowCastJP&amp;text=%E3%80%90Now%20Cast%20Japan%E3%81%B8%E3%81%AE%E3%81%8A%E4%BE%BF%E3%82%8A%E3%80%91%0A
+お便りフォーム: https://github.com/mucho243/now-cast-japan/issues/new?template=listener_mail.yml
+番組ポータル: https://mucho243.github.io/now-cast-japan</itunes:summary>
+      <enclosure url="https://mucho243.github.io/now-cast-japan/audio/now_cast_japan_ep00.mp3" length="6162092" type="audio/mpeg"/>
+    </item>
+  </channel>
+</rss>

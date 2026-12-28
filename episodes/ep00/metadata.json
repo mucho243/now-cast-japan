@@ -1,0 +1,41 @@
+{
+  "episode_number": 0,
+  "title": "第0回（開局前特番・2026年末スペシャル）：番組紹介と2026年人気トピック総ざらい！",
+  "subtitle": "本格開局は2027年1月4日（月）朝7時スタート！登録先・コーナー紹介・お便り募集のご案内",
+  "pub_date": "Mon, 28 Dec 2026 19:00:00 +0900",
+  "duration_sec": 385,
+  "audio_file": "now_cast_japan_ep00.mp3",
+  "audio_size_bytes": 6162092,
+  "guid": "now-cast-japan-ep00",
+  "summary": "ServiceNow Communityの最新情報を日本語で届ける「Now Cast Japan」の開局前特番・2026年末スペシャル！毎週どんなコーナーでどんな情報を届けるのか、2026年全体を通して人気だった投稿（Builder Recap 2026、AI in ServiceNow Complete Guide、パフォーマンス・ITSM基盤ベストプラクティス、now[dev]26など）を交えてご紹介します。本格開局の第1回は2027年1月4日（月）朝7時スタート！ぜひフォロー＆お便りをお待ちしています！ #NowCastJP",
+  "links": [
+    {
+      "title": "Builder Recap 2026 and ServiceNow Community Wrapped",
+      "url": "https://www.servicenow.com/community/developer-advocate-blog/builder-recap-2026-and-servicenow-community-wrapped-your-year-of/ba-p/3630582"
+    },
+    {
+      "title": "ServiceNow Impact: What's New in the Q4 2026 Releases",
+      "url": "https://www.servicenow.com/community/servicenow-impact-blog/servicenow-impact-what-s-new-in-the-q4-2026-releases/ba-p/3608755"
+    },
+    {
+      "title": "AI in ServiceNow: The Complete Guide (2026)",
+      "url": "https://www.servicenow.com/community/enterprise-architecture-forum/ai-in-servicenow-the-complete-guide-2026/m-p/3611990"
+    },
+    {
+      "title": "Performance Best Practice for Efficient Queries - Top 10 Practices",
+      "url": "https://www.servicenow.com/community/developer-articles/performance-best-practice-for-efficient-queries-top-10-practices/ta-p/2306409"
+    },
+    {
+      "title": "ServiceNow ITSM Best Practices: Building the Right Foundations",
+      "url": "https://www.servicenow.com/community/itsm-articles/servicenow-itsm-best-practices-building-the-right-foundations/ta-p/3484196"
+    },
+    {
+      "title": "Exploring ServiceNow Flow Designer: Best Practices & Insights",
+      "url": "https://www.servicenow.com/community/itsm-forum/exploring-servicenow-flow-designer-best-practices-amp-insights/td-p/3319176"
+    },
+    {
+      "title": "The ServiceNow Developer Roadmap: Top Announcements from now[dev]26",
+      "url": "https://www.servicenow.com/community/now-dev-blog/the-servicenow-developer-roadmap-top-announcements-from-now-dev/ba-p/3617213"
+    }
+  ]
+}

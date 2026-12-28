@@ -1,0 +1,111 @@
+name: Add Featured X Post to Portal
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  add-featured-post:
+    if: >-
+      github.event.issue.user.login == github.repository_owner &&
+      contains(github.event.issue.labels.*.name, 'featured-post')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Extract and prepend X post URLs
+        id: update
+        env:
+          ISSUE_TEXT: |
+            ${{ github.event.issue.title }}
+            ${{ github.event.issue.body }}
+        run: python3 scripts/add_featured_posts.py --max-items 6
+
+      - name: Commit updated featured_posts.json
+        if: steps.update.outputs.added_count != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/featured_posts.json
+          git commit -m "chore: add featured X post(s) from #${{ github.event.issue.number }}"
+          git push origin HEAD:main
+
+      - name: Install ffmpeg
+        if: steps.update.outputs.added_count != '0'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Rebuild RSS feed and portal HTML
+        if: steps.update.outputs.added_count != '0'
+        env:
+          PODCAST_OWNER_EMAIL: ${{ secrets.PODCAST_OWNER_EMAIL }}
+          GA4_MEASUREMENT_ID: ${{ secrets.GA4_MEASUREMENT_ID }}
+        run: |
+          python3 scripts/generate_rss.py \
+            --base-url "https://${{ github.repository_owner }}.github.io/now-cast-japan" \
+            --out dist/feed.xml
+          python3 scripts/build_portal.py
+
+      - name: Stage static files and episode MP3s into _site/
+        if: steps.update.outputs.added_count != '0'
+        run: |
+          rm -rf _site
+          mkdir -p _site/assets _site/audio
+          cp dist/index.html _site/index.html
+          cp dist/feed.xml _site/feed.xml
+          cp assets/cover.jpg _site/assets/cover.jpg
+          find episodes -type f -name "*.mp3" -exec cp {} _site/audio/ \;
+
+      - name: Configure GitHub Pages
+        if: steps.update.outputs.added_count != '0'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: steps.update.outputs.added_count != '0'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        if: steps.update.outputs.added_count != '0'
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Comment and close issue
+        if: steps.update.outputs.added_count != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ADDED: ${{ steps.update.outputs.added_count }}
+          TOTAL: ${{ steps.update.outputs.total_count }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "ピックアップ投稿を ${ADDED} 件追加し、ポータルを更新しました（現在の表示件数: ${TOTAL} 件）。"
+          gh issue close "$ISSUE_NUMBER" --reason completed
+
+      - name: Comment when no new valid URLs found
+        if: steps.update.outputs.added_count == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "新規追加対象の X 投稿 URL（\`https://x.com/<user>/status/<id>\` 形式）が見つかりませんでした。重複していないか・形式が正しいかをご確認ください。"

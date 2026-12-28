@@ -1,0 +1,78 @@
+name: Deploy Podcast Portal & RSS to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "dist/**"
+      - "assets/cover.jpg"
+      - "assets/platforms.json"
+      - "assets/featured_posts.json"
+      - "episodes/*/metadata.json"
+      - "episodes/*/output*/*.mp3"
+      - "scripts/generate_rss.py"
+      - "scripts/build_portal.py"
+      - ".github/workflows/deploy_pages.yml"
+  schedule:
+    # Weekly automatic broadcast release: every Monday 07:00 JST (Sunday 22:00 UTC).
+    - cron: "0 22 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Rebuild RSS feed and portal HTML
+        env:
+          PODCAST_OWNER_EMAIL: ${{ secrets.PODCAST_OWNER_EMAIL }}
+          GA4_MEASUREMENT_ID: ${{ secrets.GA4_MEASUREMENT_ID }}
+        run: |
+          python3 scripts/generate_rss.py \
+            --base-url "https://${{ github.repository_owner }}.github.io/now-cast-japan" \
+            --out dist/feed.xml
+          python3 scripts/build_portal.py
+
+      - name: Stage static files and episode MP3s into _site/
+        run: |
+          rm -rf _site
+          mkdir -p _site/assets _site/audio
+          cp dist/index.html _site/index.html
+          cp dist/feed.xml _site/feed.xml
+          cp assets/cover.jpg _site/assets/cover.jpg
+          find episodes -type f -name "*.mp3" -exec cp {} _site/audio/ \;
+          ls -lh _site _site/assets _site/audio
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

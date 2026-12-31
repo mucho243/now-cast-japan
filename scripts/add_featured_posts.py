@@ -60,7 +60,11 @@ def update_featured_posts(path: Path, text: str, max_items: int = 6) -> tuple[li
     if not added:
         return [], existing
 
-    merged = (added + existing)[:max_items]
+    merged = sorted(
+        added + existing,
+        key=lambda u: int(status_id_of(u) or 0),
+        reverse=True,
+    )[:max_items]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return added, merged

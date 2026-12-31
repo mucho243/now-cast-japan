@@ -153,12 +153,35 @@ def main() -> int:
     else:
         ga4_head = ""
 
+    site_url = "https://mucho243.github.io/now-cast-japan/"
+    og_image_url = f"{site_url}assets/cover.jpg"
+    og_title = "Now Cast Japan — ServiceNow Community Radio"
+    og_desc = "ServiceNow Community の最新情報・AI/開発Tips・人気投稿・イベントを毎週月曜朝7時に日本語で届けるラジオ番組。"
+
     doc = f"""<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Now Cast Japan — ServiceNow Community Radio</title>
+<title>{og_title}</title>
+<meta name="description" content="{og_desc}" />
+<link rel="canonical" href="{site_url}" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Now Cast Japan" />
+<meta property="og:title" content="{og_title}" />
+<meta property="og:description" content="{og_desc}" />
+<meta property="og:url" content="{site_url}" />
+<meta property="og:image" content="{og_image_url}" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="3000" />
+<meta property="og:image:height" content="3000" />
+<meta property="og:image:alt" content="{og_title}" />
+<meta property="og:locale" content="ja_JP" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="{og_title}" />
+<meta name="twitter:description" content="{og_desc}" />
+<meta name="twitter:image" content="{og_image_url}" />
+<meta name="twitter:image:alt" content="{og_title}" />
 {ga4_head}<style>
   :root {{
     --bg: #081520;

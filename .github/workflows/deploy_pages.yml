@@ -14,9 +14,9 @@ on:
       - "scripts/build_portal.py"
       - ".github/workflows/deploy_pages.yml"
   schedule:
-    # Weekly automatic broadcast release: Mon ~07:03 JST with 07:37 JST safety-net check.
-    - cron: "3 22 * * 0"
-    - cron: "37 22 * * 0"
+    # Weekly automatic broadcast release: Mon ~05:53 JST with 06:27 JST safety-net check (live before 07:00 JST X post).
+    - cron: "53 20 * * 0"
+    - cron: "27 21 * * 0"
   workflow_dispatch:
 
 permissions:

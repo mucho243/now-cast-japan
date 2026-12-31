@@ -18,7 +18,8 @@ jobs:
   add-featured-post:
     if: >-
       github.event.issue.user.login == github.repository_owner &&
-      contains(github.event.issue.labels.*.name, 'featured-post')
+      (contains(github.event.issue.labels.*.name, 'featured-post') ||
+       contains(github.event.issue.title, 'ピックアップ投稿'))
     runs-on: ubuntu-latest
     environment:
       name: github-pages
